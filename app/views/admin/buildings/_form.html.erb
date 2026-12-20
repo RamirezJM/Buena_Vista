@@ -1,0 +1,9 @@
+<div class="col-12">
+  <%= f.label :amenity_ids, "Amenidades", class: "form-label d-block" %>
+  <%= f.collection_check_boxes :amenity_ids, @amenities, :id, :name do |b| %>
+    <div class="form-check form-check-inline">
+      <%= b.check_box(class: "form-check-input") %>
+      <%= b.label(class: "form-check-label") %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">Departamento <%= @apartment.number %></h1>
+    <small class="text-muted">
+      <%= @apartment.building.name %> — <%= @apartment.building.comuna.name %>
+    </small>
+  </div>
+  <div class="d-flex gap-2">
+    <% if current_user.admin? %>
+      <%= link_to "Editar", edit_admin_apartment_path(@apartment), class: "btn btn-primary" %>
+    <% end %>
+    <%= link_to "Volver", admin_apartments_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <% if @apartment.images.attached? %>
+      <div class="row g-2">
+        <% @apartment.images.each do |image| %>
+          <div class="col-sm-6">
+            <%= image_tag image, class: "img-fluid rounded border", alt: "Foto departamento #{@apartment.number}" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="border rounded p-5 text-center text-muted bg-light">
+        Sin imágenes cargadas para este departamento.
+      </div>
+    <% end %>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-5">Modalidad</dt>
+          <dd class="col-7"><%= @apartment.operation_type_rent? ? "Arriendo" : "Venta" %></dd>
+
+          <dt class="col-5">Estado</dt>
+          <dd class="col-7"><span class="badge text-bg-info"><%= @apartment.status %></span></dd>
+
+          <dt class="col-5">Precio</dt>
+          <dd class="col-7"><%= number_to_currency(@apartment.price, unit: "$", precision: 0) %></dd>
+
+          <dt class="col-5">Dormitorios</dt>
+          <dd class="col-7"><%= @apartment.bedrooms %></dd>
+
+          <dt class="col-5">Baños</dt>
+          <dd class="col-7"><%= @apartment.bathrooms %></dd>
+
+          <dt class="col-5">Dirección</dt>
+          <dd class="col-7"><%= @apartment.building.address %></dd>
+        </dl>
+
+        <% if @apartment.building.amenities.any? %>
+          <hr>
+          <h2 class="h6">Amenidades del edificio</h2>
+          <div class="d-flex flex-wrap gap-1">
+            <% @apartment.building.amenities.each do |amenity| %>
+              <span class="badge text-bg-light border"><%= amenity.name %></span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

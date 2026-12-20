@@ -1,0 +1,56 @@
+<%= form_with model: [:admin, apartment], class: "row g-3" do |f| %>
+  <% if apartment.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% apartment.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="col-md-6">
+    <%= f.label :building_id, "Edificio", class: "form-label" %>
+    <%= f.collection_select :building_id, @buildings, :id, :name, {}, class: "form-select" %>
+  </div>
+
+  <div class="col-md-6">
+    <%= f.label :number, "Número", class: "form-label" %>
+    <%= f.text_field :number, class: "form-control" %>
+  </div>
+
+  <div class="col-md-4">
+    <%= f.label :operation_type, "Modalidad", class: "form-label" %>
+    <%= f.select :operation_type, Apartment.operation_types.keys.map { |k| [k.humanize, k] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="col-md-4">
+    <%= f.label :status, "Estado", class: "form-label" %>
+    <%= f.select :status, Apartment.statuses.keys.map { |k| [k.humanize, k] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="col-md-4">
+    <%= f.label :price, "Precio", class: "form-label" %>
+    <%= f.number_field :price, step: "0.01", class: "form-control" %>
+  </div>
+
+  <div class="col-md-3">
+    <%= f.label :bedrooms, "Dormitorios", class: "form-label" %>
+    <%= f.number_field :bedrooms, min: 0, class: "form-control" %>
+  </div>
+
+  <div class="col-md-3">
+    <%= f.label :bathrooms, "Baños", class: "form-label" %>
+    <%= f.number_field :bathrooms, min: 0, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6">
+    <%= f.label :images, "Imágenes", class: "form-label" %>
+    <%= f.file_field :images, multiple: true, accept: "image/*", class: "form-control" %>
+  </div>
+
+  <div class="col-12">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Volver", admin_apartments_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

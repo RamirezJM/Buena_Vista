@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Departamentos</h1>
+  <% if current_user.admin? %>
+    <%= link_to "Nuevo departamento", new_admin_apartment_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Número</th>
+        <th>Edificio / Comuna</th>
+        <th>Modalidad</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th class="text-end">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @apartments.each do |apartment| %>
+        <tr>
+          <td><%= apartment.number %></td>
+          <td>
+            <%= apartment.building.name %>
+            <small class="text-muted d-block"><%= apartment.building.comuna.name %></small>
+          </td>
+          <td><%= apartment.operation_type_rent? ? "Arriendo" : "Venta" %></td>
+          <td><%= number_to_currency(apartment.price, unit: "$", precision: 0) %></td>
+          <td>
+            <% if current_user.admin? %>
+              <%= form_with model: [:admin, apartment], url: update_status_admin_apartment_path(apartment), method: :patch, class: "d-flex gap-1" do |f| %>
+                <%= f.select :status, Apartment.statuses.keys.map { |k| [k.humanize, k] }, {}, class: "form-select form-select-sm w-auto" %>
+                <%= f.submit "OK", class: "btn btn-sm btn-outline-secondary" %>
+              <% end %>
+            <% else %>
+              <span class="badge text-bg-info"><%= apartment.status %></span>
+            <% end %>
+          </td>
+          <td class="text-end text-nowrap">
+            <%= link_to "Ver", admin_apartment_path(apartment), class: "btn btn-sm btn-outline-dark" %>
+            <% if current_user.admin? %>
+              <%= link_to "Editar", edit_admin_apartment_path(apartment), class: "btn btn-sm btn-outline-primary" %>
+              <%= button_to "Eliminar", admin_apartment_path(apartment), method: :delete,
+                            data: { turbo_confirm: "¿Eliminar departamento?" },
+                            class: "btn btn-sm btn-outline-danger" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
