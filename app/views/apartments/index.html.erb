@@ -1,0 +1,50 @@
+<h1 class="h3 mb-3">Propiedades disponibles</h1>
+
+<%= form_with url: apartments_path, method: :get, class: "row g-2 mb-4" do |f| %>
+  <div class="col-md-4">
+    <%= f.select :comuna_id,
+                 options_from_collection_for_select(@comunas, :id, :name, params[:comuna_id]),
+                 { include_blank: "Todas las comunas" },
+                 class: "form-select" %>
+  </div>
+  <div class="col-md-4">
+    <%= f.select :operation_type,
+                 [["Arriendo", "rent"], ["Venta", "sale"]],
+                 { include_blank: "Arriendo y venta", selected: params[:operation_type] },
+                 class: "form-select" %>
+  </div>
+  <div class="col-md-4 d-flex gap-2">
+    <%= f.submit "Filtrar", class: "btn btn-dark" %>
+    <%= link_to "Limpiar", apartments_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>
+
+<div class="row g-4">
+  <% @apartments.each do |apartment| %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <% if apartment.images.attached? %>
+          <%= image_tag apartment.images.first, class: "card-img-top", style: "height: 200px; object-fit: cover;", alt: "Departamento #{apartment.number}" %>
+        <% end %>
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <h2 class="h5 card-title mb-0">Depto. <%= apartment.number %></h2>
+            <span class="badge text-bg-primary">
+              <%= apartment.operation_type_rent? ? "Arriendo" : "Venta" %>
+            </span>
+          </div>
+          <p class="text-muted small mb-2">
+            <%= apartment.building.name %> · <%= apartment.building.comuna.name %>
+          </p>
+          <p class="fw-bold fs-5 mb-2">
+            <%= number_to_currency(apartment.price, unit: "$", precision: 0) %>
+          </p>
+          <p class="small text-muted mb-3">
+            <%= apartment.bedrooms %> dorm. · <%= apartment.bathrooms %> baños
+          </p>
+          <%= link_to "Ver detalle", apartment_path(apartment), class: "btn btn-outline-primary mt-auto" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

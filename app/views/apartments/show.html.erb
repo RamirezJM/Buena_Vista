@@ -1,0 +1,52 @@
+<div class="mb-3">
+  <%= link_to "← Volver al catálogo", apartments_path, class: "btn btn-link px-0" %>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <% if @apartment.images.attached? %>
+      <div class="row g-2">
+        <% @apartment.images.each do |image| %>
+          <div class="col-sm-6">
+            <%= image_tag image, class: "img-fluid rounded border", alt: "Foto departamento #{@apartment.number}" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="border rounded p-5 text-center text-muted bg-light">
+        Imágenes próximamente.
+      </div>
+    <% end %>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <span class="badge text-bg-primary mb-2">
+          <%= @apartment.operation_type_rent? ? "Arriendo" : "Venta" %>
+        </span>
+        <h1 class="h4">Depto. <%= @apartment.number %></h1>
+        <p class="text-muted">
+          <%= @apartment.building.name %> — <%= @apartment.building.address %>, <%= @apartment.building.comuna.name %>
+        </p>
+        <p class="fs-3 fw-bold">
+          <%= number_to_currency(@apartment.price, unit: "$", precision: 0) %>
+        </p>
+        <p>
+          <strong>Dormitorios:</strong> <%= @apartment.bedrooms %><br>
+          <strong>Baños:</strong> <%= @apartment.bathrooms %>
+        </p>
+
+        <% if @apartment.building.amenities.any? %>
+          <hr>
+          <h2 class="h6">Amenidades</h2>
+          <div class="d-flex flex-wrap gap-1">
+            <% @apartment.building.amenities.each do |amenity| %>
+              <span class="badge text-bg-light border"><%= amenity.name %></span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
