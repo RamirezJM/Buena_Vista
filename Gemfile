@@ -67,3 +67,5 @@ end
 
 gem "devise", ">= 5.0.4"
 gem "faker", ">= 3.8"
+
+gem "aws-sdk-s3", require: false
