@@ -4,4 +4,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
 
   enum :role, { seller: 0, admin: 1 }, prefix: true
+
+  def admin?
+    role_admin?
+  end
 end
