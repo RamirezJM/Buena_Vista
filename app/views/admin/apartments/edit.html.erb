@@ -1,0 +1,9 @@
+<h1>Editar departamento</h1>
+
+<%= form_with model: [:admin, @apartment] do |f| %>
+  <div>
+    <%= f.label :images, "Imágenes" %>
+    <%= f.file_field :images, multiple: true, accept: "image/*" %>
+  </div>
+  <%= f.submit "Guardar cambios" %>
+<% end %>
