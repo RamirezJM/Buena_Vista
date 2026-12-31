@@ -12,6 +12,7 @@ module Admin
 
     def new
       @apartment = Apartment.new
+      @buildings = Building.order(:name)
     end
 
     def create
